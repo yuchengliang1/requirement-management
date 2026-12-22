@@ -1,0 +1,27 @@
+# 本地调研及原始数据
+/CurryGallery/
+/Curry9.pdf
+/颞叶.png
+/前扣带回.gif
+/data/
+/outputs/
+/local/
+*.dcm
+*.nii
+*.nii.gz
+*.edf
+*.fif
+*.fif.gz
+*.bdf
+*.db
+*.sqlite*
+*.log
+.env*
+*.key
+*.pem
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.vscode/

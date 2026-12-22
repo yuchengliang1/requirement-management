@@ -1,0 +1,10 @@
+# 替换示例组织和有写权限的团队后，再改名为 CODEOWNERS。最后匹配的行优先。
+* @example/engineering
+/docs/ @example/architecture
+/README.md @example/architecture
+/architecture/ @example/architecture
+/AGENTS.md @example/architecture
+/tools/ @example/architecture
+/tests/test_arch.py @example/architecture
+/.github/ @example/architecture
+/src/platform_core/ @example/architecture

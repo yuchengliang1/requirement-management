@@ -1,0 +1,12 @@
+{
+  "workbench": ["visualization", "application", "platform_core"],
+  "application": ["domain", "platform_core", "computing", "acquisition", "collaboration"],
+  "domain": ["platform_core"],
+  "visualization": ["platform_core"],
+  "platform_core": [],
+  "computing": ["platform_core"],
+  "acquisition": ["platform_core"],
+  "collaboration": ["platform_core"],
+  "infrastructure": ["platform_core"],
+  "bootstrap": ["workbench", "application", "domain", "visualization", "platform_core", "computing", "acquisition", "collaboration", "infrastructure"]
+}
