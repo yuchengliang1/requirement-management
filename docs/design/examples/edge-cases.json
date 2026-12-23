@@ -1,0 +1,29 @@
+{
+  "bindingCases": [
+    {"case": "A10", "subjectId": "SYNTH-SUBJECT", "examId": "EXAM-A", "expect": "ok"},
+    {"case": "A10", "subjectId": "SYNTH-OTHER", "examId": "EXAM-A", "expect": "IDENTITY"},
+    {"case": "A10", "subjectId": "SYNTH-SUBJECT", "examId": "EXAM-B", "expect": "IDENTITY"}
+  ],
+  "mappingCases": [
+    {"case": "A01", "frame": "RAS-A", "registered": true, "inverseRev": "T@1", "expect": "mapped"},
+    {"case": "A04", "frame": "DEVICE-1", "registered": false, "inverseRev": null, "expect": "REF"},
+    {"case": "A04", "frame": "DEVICE-1", "registered": true, "inverseRev": null, "expect": "blocked"},
+    {"case": "A04", "frame": "RAS-A", "registered": true, "inverseRev": null, "expect": "blocked"}
+  ],
+  "windowCases": [
+    {"case": "A12", "range": [12500, 12600], "gap": [12600, 12700], "expect": "ok"},
+    {"case": "A12", "range": [12500, 12601], "gap": [12600, 12700], "expect": "GAP"},
+    {"case": "A12", "range": [12700, 12800], "gap": [12600, 12700], "expect": "ok"},
+    {"case": "A12", "range": [29999, 30001], "gap": null, "expect": "OUTSIDE"}
+  ],
+  "selectionTrace": [
+    {"case": "A01", "select": "E01@1", "key": "s1/left/40/V@1/T@1-inverse", "marker": null},
+    {"case": "A01", "reply": "E01@1", "key": "s1/left/40/V@1/T@1-inverse", "marker": "P01@1"},
+    {"case": "A02", "select": "E01@1", "key": "s1/left/41/V@1/T@1-inverse", "marker": null},
+    {"case": "A02", "select": "E02@1", "key": "s1/left/42/V@1/T@1-inverse", "marker": null},
+    {"case": "A02", "reply": "E02@1", "key": "s1/left/42/V@1/T@1-inverse", "marker": null},
+    {"case": "A02", "reply": "E01@1", "key": "s1/left/41/V@1/T@1-inverse", "marker": null},
+    {"case": "A09", "select": "E02@1", "key": "s2/left/41/V@1/T@1-inverse", "marker": null},
+    {"case": "A09", "reply": "E01@1", "key": "s1/left/41/V@1/T@1-inverse", "marker": null}
+  ]
+}

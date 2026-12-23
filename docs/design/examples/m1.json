@@ -1,0 +1,278 @@
+{
+  "description": "Synthetic contract fixture only. No files or personal identifiers.",
+  "schemaVersion": 1,
+  "projectId": "SYNTH-A",
+  "subjectId": "SYNTH-SUBJECT",
+  "examId": "EXAM-A",
+  "volume": {
+    "rev": "V@1",
+    "frameId": "RAS-A",
+    "voxelFrame": "IJK-A",
+    "axes": [
+      "i",
+      "j",
+      "k"
+    ],
+    "unit": "mm",
+    "shape": [
+      64,
+      48,
+      40
+    ],
+    "affineRev": "T@1",
+    "affine": [
+      [
+        2,
+        0,
+        0,
+        -40
+      ],
+      [
+        0,
+        2,
+        0,
+        -60
+      ],
+      [
+        0,
+        0,
+        3,
+        -30
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "orientationProbe": {
+    "frameId": "RAS-B",
+    "affine": [
+      [
+        0,
+        -2,
+        0,
+        30
+      ],
+      [
+        3,
+        0,
+        0,
+        -10
+      ],
+      [
+        0,
+        0,
+        -4,
+        50
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "ijk": [
+      7,
+      9,
+      4
+    ],
+    "xyz": [
+      12,
+      11,
+      34
+    ]
+  },
+  "recording": {
+    "rev": "R@1",
+    "channels": [
+      {
+        "id": "CH1",
+        "unit": "uV"
+      }
+    ],
+    "segments": [
+      {
+        "id": "S1",
+        "startSec": 0,
+        "count": 30000,
+        "rateHz": 1000,
+        "gaps": []
+      }
+    ]
+  },
+  "events": [
+    {
+      "rev": "E01@1",
+      "recordingRev": "R@1",
+      "segmentId": "S1",
+      "start": 12500,
+      "end": 12600,
+      "channelIds": [
+        "CH1"
+      ],
+      "label": "candidate",
+      "origin": "external"
+    },
+    {
+      "rev": "E02@1",
+      "recordingRev": "R@1",
+      "segmentId": "S1",
+      "start": 13200,
+      "end": 13300,
+      "channelIds": [
+        "CH1"
+      ],
+      "label": "candidate",
+      "origin": "external"
+    },
+    {
+      "rev": "E03@1",
+      "recordingRev": "R@1",
+      "segmentId": "S1",
+      "start": 14500,
+      "end": 14600,
+      "channelIds": [
+        "CH1"
+      ],
+      "label": "candidate",
+      "origin": "external"
+    }
+  ],
+  "eventSets": [
+    {
+      "rev": "SET@1",
+      "members": [
+        "E01@1",
+        "E02@1"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "rev": "P01@1",
+      "origin": "external",
+      "method": "synthetic",
+      "provenanceRef": "DEMO-SOURCE",
+      "frameId": "RAS-A",
+      "unit": "mm",
+      "payload": {
+        "type": "point",
+        "xyz": [
+          10,
+          -20,
+          15
+        ]
+      }
+    },
+    {
+      "rev": "P02@1",
+      "origin": "external",
+      "method": "synthetic",
+      "provenanceRef": "DEMO-SOURCE",
+      "frameId": "RAS-A",
+      "unit": "mm",
+      "payload": {
+        "type": "point",
+        "xyz": [
+          12,
+          -18,
+          15
+        ]
+      }
+    },
+    {
+      "rev": "P03@1",
+      "origin": "external",
+      "method": "synthetic",
+      "provenanceRef": "DEMO-SOURCE",
+      "frameId": "RAS-A",
+      "unit": "mm",
+      "payload": {
+        "type": "point",
+        "xyz": [
+          4,
+          6,
+          -3
+        ]
+      }
+    },
+    {
+      "rev": "P04@1",
+      "origin": "external",
+      "method": "synthetic",
+      "provenanceRef": "DEMO-SOURCE",
+      "frameId": "RAS-A",
+      "unit": "mm",
+      "payload": {
+        "type": "point",
+        "xyz": [
+          -10,
+          -20,
+          15
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "rev": "L01@1",
+      "scope": "event",
+      "targetRev": "E01@1",
+      "resultRev": "P01@1"
+    },
+    {
+      "rev": "L02@1",
+      "scope": "event",
+      "targetRev": "E03@1",
+      "resultRev": "P02@1"
+    },
+    {
+      "rev": "L03@1",
+      "scope": "event",
+      "targetRev": "E03@1",
+      "resultRev": "P03@1"
+    },
+    {
+      "rev": "L04@1",
+      "scope": "set",
+      "targetRev": "SET@1",
+      "resultRev": "P04@1"
+    }
+  ],
+  "expect": {
+    "E01@1": {
+      "state": "mapped",
+      "ids": [
+        "P01@1"
+      ],
+      "ijk": [
+        25,
+        20,
+        15
+      ],
+      "seconds": [
+        12.5,
+        12.6
+      ],
+      "count": 100
+    },
+    "E02@1": {
+      "state": "none",
+      "ids": []
+    },
+    "E03@1": {
+      "state": "choose",
+      "ids": [
+        "P02@1",
+        "P03@1"
+      ]
+    }
+  },
+  "provenance": {
+    "DEMO-SOURCE": "synthetic external input"
+  }
+}
